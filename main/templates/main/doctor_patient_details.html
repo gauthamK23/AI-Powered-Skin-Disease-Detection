@@ -1,0 +1,63 @@
+{% extends 'main/auth_layout.html' %}
+{% load static %}
+
+{% block title %}Case Document Terminal - Advanced Skin Clinic{% endblock %}
+
+{% block auth_content %}
+<div style="border-bottom: 2px solid #e6e8eb; padding-bottom: 12px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="font-size: 18px; color: #007acc; margin: 0; text-transform: uppercase; letter-spacing: 0.5px;">
+        📋 Clinical Case Summary File
+    </h3>
+    <a href="{% url 'doctor_dashboard' %}" style="font-size: 12px; color: #666; text-decoration: none; font-weight: bold;">&larr; Back to Dashboard</a>
+</div>
+
+<div style="background-color: #ffffff; border: 1px solid #e6e8eb; border-top: 4px solid #007acc; border-radius: 6px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); box-sizing: border-box; width: 100%;">
+    <h4 style="margin: 0 0 18px 0; color: #495057; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #dee2e6; padding-bottom: 8px; font-weight: bold;">
+        Patient System Profile: <span style="font-family: monospace; color: #007acc;">{{ patient.patient_id }}</span>
+    </h4>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%; box-sizing: border-box;">
+        
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Patient ID</span>
+            <span style="font-size: 14px; color: #333; font-weight: bold; font-family: monospace;">{{ patient.patient_id }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">First Name</span>
+            <span style="font-size: 14px; color: #333;">{{ patient.first_name }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Last Name</span>
+            <span style="font-size: 14px; color: #333;">{{ patient.last_name }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Gender</span>
+            <span style="font-size: 14px; color: #333;">{{ patient.gender }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Date of Birth</span>
+            <span style="font-size: 14px; color: #333;">{{ patient.date_of_birth }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Email Address</span>
+            <span style="font-size: 13.5px; color: #333; word-break: break-all;">{{ patient.email }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Contact Phone Line</span>
+            <span style="font-size: 14px; color: #333;">{{ patient.phone_number }}</span>
+        </div>
+
+        <div style="border-bottom: 1px solid #f4f5f7; padding-bottom: 8px;">
+            <span style="font-size: 10px; font-weight: bold; color: #888; text-transform: uppercase; display: block;">Residential Location</span>
+            <span style="font-size: 13.5px; color: #555; line-height: 1.4;">{{ patient.address }}</span>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

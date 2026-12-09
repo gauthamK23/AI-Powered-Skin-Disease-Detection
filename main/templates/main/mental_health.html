@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Secure Access - Advanced Skin & Dermatology Clinic{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}" type="text/css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body style="background: radial-gradient(circle at 50% 0%, #f4f7fa 0%, #e9eff5 100%); min-height: 100vh; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; align-items: center; justify-content: center;">
+    
+    <div style="width: 100%; max-width: 520px; margin: 40px auto; padding: 0 20px; box-sizing: border-box;">
+        
+        <div style="text-align: center; margin-bottom: 32px;">
+            <a href="{% url 'home' %}" style="text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; gap: 8px;">
+                <div style="background-color: #007acc; color: #ffffff; width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);">
+                    +
+                </div>
+                <span style="font-size: 20px; color: #1e293b; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 4px;">
+                    Advanced Skin Clinic
+                </span>
+            </a>
+        </div>
+        
+        <div style="background-color: #ffffff; border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.8); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02); padding: 40px; box-sizing: border-box; width: 100%;">
+            
+            <div>
+                {% block auth_content %}
+                {% endblock %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 32px; padding-top: 24px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 10px;">
+                <a href="{% url 'home' %}" style="font-size: 13px; color: #007acc; text-decoration: none; font-weight: 600;">
+                    &larr; Return to Main Homepage
+                </a>
+                <a href="{% url 'mental_health_page' %}" style="font-size: 13px; color: #6366f1; text-decoration: none; font-weight: 600;">
+                    Visit Mental Health Support Chatbot &rarr;
+                </a>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 32px; color: #94a3b8; font-size: 12px; letter-spacing: 0.2px; line-height: 1.5;">
+            <p style="margin: 0;">&copy; Secure Clinical Workspace Terminal.</p>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+venv_old/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Database and vector database
+db.sqlite3
+chroma_db/
+
+# Model weights
+*.h5
+*.keras
+*.pth
+*.pt
+
+# User uploads and generated files
+media/
+staticfiles/
+
+# Backups and datasets
+*.zip
+datasets/
+data/
+
+# IDE
+.vscode/
+.idea/

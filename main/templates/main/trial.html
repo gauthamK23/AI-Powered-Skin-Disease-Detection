@@ -1,0 +1,52 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block core_layout %}
+<style>
+    /* Styling for the slider */
+    .slider-window { width: 500px; height: 300px; overflow: hidden; border: 5px solid #2b709a; margin: 20px auto; border-radius: 10px; }
+    .slider-wrapper { display: flex; width: 2500px; } /* 5 images * 500px width */
+    .slider-wrapper img { width: 500px; height: 300px; object-fit: cover; }
+    .controls { text-align: center; margin-top: 15px; }
+    button { padding: 10px 25px; cursor: pointer; background: #6366f1; color: white; border: none; border-radius: 5px; font-weight: bold; }
+    button:hover { background: #4f46e5; }
+</style>
+
+<h2 style="text-align: center;">Clinical Diagnostic Gallery</h2>
+
+<div class="slider-window">
+    <div class="slider-wrapper" id="image-strip">
+        <img src="{% static 'main/images/melanoma.jpg' %}" alt="Melanoma">
+        <img src="{% static 'main/images/squamous_cell_carcinoma.jpg' %}" alt="Squamous Cell Carcinoma">
+        <img src="{% static 'main/images/melanocytic_nevus.jpg' %}" alt="Melanocytic Nevus">
+        <img src="{% static 'main/images/vascular_lesion.jpg' %}" alt="Vascular Lesion">
+        <img src="{% static 'main/images/services.jpg' %}" alt="Clinic Services">
+    </div>
+</div>
+
+<div class="controls">
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    let currentIndex = 0;
+    const imgWidth = 500; 
+
+    $('#next').click(function() {
+        if (currentIndex < 4) { 
+            currentIndex++;
+            $('#image-strip').animate({ marginLeft: -(currentIndex * imgWidth) }, 500);
+        }
+    });
+
+    $('#prev').click(function() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            $('#image-strip').animate({ marginLeft: -(currentIndex * imgWidth) }, 500);
+        }
+    });
+</script>
+{% endblock %}

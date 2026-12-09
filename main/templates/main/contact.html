@@ -1,0 +1,86 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Advanced Skin & Dermatology Clinic{% endblock %}
+
+{% block core_layout %}
+<!-- Root container with explicit clearing to bypass old parent template width restrictions -->
+<div style="background-color: #ffffff; border-top: 4px solid #007acc; padding: 25px; border-left: 1px solid #e6e8eb; border-right: 1px solid #e6e8eb; border-bottom: 1px solid #e6e8eb; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); box-sizing: border-box; width: 100%; clear: both;">
+    
+    <!-- Page Header Section -->
+    <h3 style="font-size: 18px; color: #2b709a; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+        Contact Our Clinic
+    </h3>
+    <p style="font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 20px; margin-top: 0; border-bottom: 1px solid #e6e8eb; padding-bottom: 12px;">
+        Reach out to our clinical administration team for appointment bookings, account support, or medical portal inquiries.
+    </p>
+
+    <!-- Vertical Stack Model: Avoids horizontal squishing completely -->
+    <div style="display: flex; flex-direction: column; gap: 15px; width: 100%; box-sizing: border-box;">
+        
+        <!-- 1. Communication Channels -->
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; border-left: 4px solid #007acc; padding: 18px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #007acc; margin-top: 0; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Communication Channels
+            </h4>
+            <p style="font-size: 13px; color: #555; margin: 0 0 6px 0; line-height: 1.4;">
+                <strong>Main Appointment Desk:</strong> +1 (555) 019-2831
+            </p>
+            <p style="font-size: 13px; color: #555; margin: 0 0 6px 0; line-height: 1.4;">
+                <strong>Portal Tech Support:</strong> +1 (555) 019-2832
+            </p>
+            <p style="font-size: 13px; color: #555; margin: 0; line-height: 1.4;">
+                <strong>Clinical Fax Line:</strong> +1 (555) 019-2835
+            </p>
+        </div>
+
+        <!-- 2. Clinic Location -->
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; border-left: 4px solid #2b709a; padding: 18px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Clinic Location
+            </h4>
+            <p style="font-size: 13px; color: #555; line-height: 1.5; margin: 0;">
+                Suite 450, Medical Center Towers<br>
+                7842 Medical Sciences Boulevard<br>
+                Metro City, MC 90210
+            </p>
+        </div>
+
+        <!-- 3. Operating Hours -->
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; border-left: 4px solid #2b709a; padding: 18px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Operating Hours
+            </h4>
+            <p style="font-size: 13px; color: #555; margin: 0 0 6px 0; line-height: 1.4;">
+                <strong>Monday &ndash; Friday:</strong> 8:00 AM &ndash; 5:00 PM
+            </p>
+            <p style="font-size: 13px; color: #555; margin: 0 0 6px 0; line-height: 1.4;">
+                <strong>Saturday:</strong> 9:00 AM &ndash; 1:00 PM (Urgent Care Only)
+            </p>
+            <p style="font-size: 13px; color: #555; margin: 0; line-height: 1.4;">
+                <strong>Sunday:</strong> Closed
+            </p>
+        </div>
+
+        <!-- 4. Electronic Correspondence -->
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; border-left: 4px solid #2b709a; padding: 18px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Electronic Correspondence
+            </h4>
+            <p style="font-size: 13px; color: #555; margin: 0 0 6px 0; line-height: 1.4;">
+                <strong>General Queries:</strong> info@advancedskinclinic.com
+            </p>
+            <p style="font-size: 13px; color: #555; margin: 0; line-height: 1.4;">
+                <strong>Patient Portal Help:</strong> portal.support@advancedskinclinic.com
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Navigation Footer Area -->
+    <div style="text-align: left; margin-top: 25px; padding-top: 12px; border-top: 1px solid #e6e8eb;">
+        <a href="{% url 'home' %}" style="font-size: 12px; color: #007acc; text-decoration: none; font-weight: bold;">&larr; Return to Dashboard</a>
+    </div>
+
+</div>
+{% endblock %}

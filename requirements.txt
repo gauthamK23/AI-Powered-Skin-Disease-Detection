@@ -1,0 +1,11 @@
+﻿Django==6.1.4
+numpy==2.5.5
+Pillow==13.0.0
+tensorflow==2.22.0
+python-dotenv==1.2.4
+google-genai==3.8.0
+langchain-groq==1.2.1
+langchain-community==0.4.2
+langchain-classic==1.1.0
+chromadb==1.5.9
+sentence-transformers==6.3.0

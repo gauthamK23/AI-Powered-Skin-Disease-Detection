@@ -1,0 +1,177 @@
+{% extends 'main/auth_layout.html' %}
+{% load static %}
+
+{% block title %}Account Onboarding - Advanced Skin Clinic{% endblock %}
+
+{% block auth_content %}
+<h3 style="font-size: 18px; color: #2b709a; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; text-align: center;">
+    Account Registration Hub
+</h3>
+<p style="font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 25px; text-align: center; margin-top: 0; padding-bottom: 5px;">
+    Select your classification below to reveal the required registration metrics.
+</p>
+
+<div style="display: flex; flex-direction: column; gap: 20px; width: 100%; box-sizing: border-box;">
+    
+    <!-- MEDICAL PROFESSIONAL / CLINICIAN REGISTRATION BOX -->
+    <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; border-left: 4px solid #007acc; padding: 18px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.01);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h4 style="font-size: 14px; color: #007acc; margin: 0; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Medical Professional / Clinician
+            </h4>
+            <button type="button" onclick="toggleForm('doctor-form')" style="background-color: #007acc; color: white; padding: 8px 14px; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+                Register As Clinician &darr;
+            </button>
+        </div>
+        <p style="font-size: 12.5px; color: #555; line-height: 1.5; margin: 0 0 10px 0;">
+            For licensed dermatologists, hospital practitioners, and clinical laboratory analysts.
+        </p>
+        
+        <div id="doctor-form" style="display: none; margin-top: 15px; border-top: 1px dashed #ddd; padding-top: 15px;">
+            <form method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+                {% csrf_token %}
+                <input type="hidden" name="profile_type" value="doctor">
+
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Doctor ID</label>
+                    <input type="text" name="doctor_id" required placeholder="Enter institutional ID..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">First Name</label>
+                        <input type="text" name="first_name" required placeholder="First name..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Last Name</label>
+                        <input type="text" name="last_name" required placeholder="Last name..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                </div>
+
+                <!-- CLINICAL SPECIALIZATION SINGLE-WORD DROP-DOWN -->
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Specialization</label>
+                    <select name="specialization" required style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff; color: #333;">
+                        <option value="" disabled selected>Select clinical branch allocation...</option>
+                        <option value="derm">Skin Cancer Screening & Melanoma Detection</option>
+                        <option value="pediatrics">Pediatric Dermatology</option>
+                        <option value="inflammation">Chronic Inflammatory Skin Diseases (Eczema/Psoriasis)</option>
+                        <option value="pathology">Dermatopathology & Tissue Analysis</option>
+                        <option value="trichology">Trichology & Hair Scalp Disorders</option>
+                        <option value="lasers">Phototherapy & Laser Treatments</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Phone Number (PhNo)</label>
+                        <input type="text" name="phone_number" required placeholder="Phone number..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Password (Passwd)</label>
+                        <input type="password" name="passwd" required placeholder="Create password..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                </div>
+
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="submit" style="background-color: #007acc; color: white; padding: 10px 22px; border: none; border-radius: 4px; font-weight: bold; font-size: 12.5px; cursor: pointer;">
+                        Submit Doctor Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PATIENT PERSONAL PORTAL BOX -->
+    <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; border-left: 4px solid #28a745; padding: 18px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.01);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h4 style="font-size: 14px; color: #28a745; margin: 0; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Patient Personal Portal
+            </h4>
+            <button type="button" onclick="toggleForm('patient-form')" style="background-color: #28a745; color: white; padding: 8px 14px; border: none; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.08);">
+                Register As Patient &darr;
+            </button>
+        </div>
+        <p style="font-size: 12.5px; color: #555; line-height: 1.5; margin: 0 0 10px 0;">
+            For individual patients looking to track records or manage consultations.
+        </p>
+        
+        <div id="patient-form" style="display: none; margin-top: 15px; border-top: 1px dashed #ddd; padding-top: 15px;">
+            <form method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+                {% csrf_token %}
+                <input type="hidden" name="profile_type" value="patient">
+
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Patient ID</label>
+                    <input type="text" name="patient_id" required placeholder="Enter medical card ID..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">First Name</label>
+                        <input type="text" name="first_name" required placeholder="First name..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Last Name</label>
+                        <input type="text" name="last_name" required placeholder="Last name..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Gender</label>
+                        <select name="gender" required style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                            <option value="" disabled selected>Select gender...</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Date of Birth (DOB)</label>
+                        <input type="date" name="date_of_birth" required style="width: 100%; padding: 7px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Email Address</label>
+                        <input type="email" name="email" required placeholder="name@example.com" style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                        <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Phone Number (PhNo)</label>
+                        <input type="text" name="phone_number" required placeholder="Phone number..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <label style="font-size: 11px; font-weight: bold; color: #495057; text-transform: uppercase;">Residential Address</label>
+                    <input type="text" name="address" required placeholder="Street address, city, state..." style="width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; box-sizing: border-box; background-color: #ffffff;">
+                </div>
+
+                <div style="text-align: right; margin-top: 15px;">
+                    <button type="submit" style="background-color: #28a745; color: white; padding: 10px 22px; border: none; border-radius: 4px; font-weight: bold; font-size: 12.5px; cursor: pointer;">
+                        Submit Patient Registration
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleForm(formId) {
+        var doctorForm = document.getElementById('doctor-form');
+        var patientForm = document.getElementById('patient-form');
+        
+        if (formId === 'doctor-form') {
+            patientForm.style.display = 'none';
+            doctorForm.style.display = (doctorForm.style.display === 'none' || doctorForm.style.display === '') ? 'block' : 'none';
+        } else if (formId === 'patient-form') {
+            doctorForm.style.display = 'none';
+            patientForm.style.display = (patientForm.style.display === 'none' || patientForm.style.display === '') ? 'block' : 'none';
+        }
+    }
+</script>
+{% endblock %}

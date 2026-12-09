@@ -1,0 +1,79 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block title %}Our Specialties - Advanced Skin & Dermatology Clinic{% endblock %}
+
+{% block core_layout %}
+<div style="background-color: #ffffff; border-top: 4px solid #007acc; padding: 25px; border-left: 1px solid #e6e8eb; border-right: 1px solid #e6e8eb; border-bottom: 1px solid #e6e8eb; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); box-sizing: border-box; width: 100%; clear: both;">
+    
+    <h3 style="font-size: 18px; color: #2b709a; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+        Clinical Dermatology Specialties
+    </h3>
+    <p style="font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 20px; margin-top: 0; border-bottom: 1px solid #e6e8eb; padding-bottom: 12px;">
+        Explore our structured medical branches utilizing state-of-the-art diagnostics and integrated healthcare frameworks.
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 15px; width: 100%; box-sizing: border-box;">
+        
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; padding: 18px; border-radius: 6px; border-left: 4px solid #007acc; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #007acc; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Skin Cancer Screening & Melanoma Detection
+            </h4>
+            <p style="font-size: 12.5px; color: #555; line-height: 1.6; margin: 0;">
+                Advanced diagnostic protocols for early detection of melanomas, basal cell carcinomas, and squamous cell carcinomas supported by deep-learning clinical imaging frameworks.
+            </p>
+        </div>
+
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; padding: 18px; border-radius: 6px; border-left: 4px solid #2b709a; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Pediatric Dermatology
+            </h4>
+            <p style="font-size: 12.5px; color: #555; line-height: 1.6; margin: 0;">
+                Specialized, gentle skin treatments tailored uniquely for infants, children, and adolescents managing congenital or acquired skin conditions.
+            </p>
+        </div>
+
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; padding: 18px; border-radius: 6px; border-left: 4px solid #2b709a; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Chronic Inflammatory Skin Diseases (Eczema/Psoriasis)
+            </h4>
+            <p style="font-size: 12.5px; color: #555; line-height: 1.6; margin: 0;">
+                Comprehensive long-term therapeutic care strategies for systemic inflammatory skin conditions such as chronic eczema, psoriasis, and severe dermatitis mutations.
+            </p>
+        </div>
+
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; padding: 18px; border-radius: 6px; border-left: 4px solid #2b709a; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Dermatopathology & Tissue Analysis
+            </h4>
+            <p style="font-size: 12.5px; color: #555; line-height: 1.6; margin: 0;">
+                Microscopic evaluation and laboratory sub-specialty analysis of cutaneous tissue biomes to extract accurate prognostic conclusions and cellular structures.
+            </p>
+        </div>
+
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; padding: 18px; border-radius: 6px; border-left: 4px solid #2b709a; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Trichology & Hair Scalp Disorders
+            </h4>
+            <p style="font-size: 12.5px; color: #555; line-height: 1.6; margin: 0;">
+                Targeted scientific analysis and clinical remedies dealing with persistent hair thinning, alopecia classifications, and deep tissue scalp anomalies.
+            </p>
+        </div>
+
+        <div style="background-color: #fafbfc; border: 1px solid #e6e8eb; padding: 18px; border-radius: 6px; border-left: 4px solid #2b709a; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+            <h4 style="font-size: 14px; color: #333; margin-top: 0; margin-bottom: 6px; text-transform: uppercase; font-weight: bold; letter-spacing: 0.3px;">
+                Phototherapy & Laser Treatments
+            </h4>
+            <p style="font-size: 12.5px; color: #555; line-height: 1.6; margin: 0;">
+                Utilizing narrow-band ultraviolet light (NB-UVB) systems and localized medical lasers to precise layer configurations for target tissue regulation.
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align: left; margin-top: 25px; padding-top: 12px; border-top: 1px solid #e6e8eb;">
+        <a href="{% url 'home' %}" style="font-size: 12px; color: #007acc; text-decoration: none; font-weight: bold;">&larr; Return to Dashboard</a>
+    </div>
+
+</div>
+{% endblock %}
